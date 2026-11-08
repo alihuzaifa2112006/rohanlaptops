@@ -1,0 +1,100 @@
+@import "tailwindcss";
+@import "@fontsource/poppins/400.css";
+@import "@fontsource/poppins/500.css";
+@import "@fontsource/poppins/600.css";
+@import "@fontsource/poppins/700.css";
+@import "@fontsource/poppins/800.css";
+
+@theme {
+  --color-ink: #0a0a0a;
+  --color-charcoal: #1b1d22;
+  --color-slate: #565b66;
+  --color-line: #e3e6ec;
+  --color-mist: #f5f7fb;
+  --color-blue: #1463ff;
+  --color-blue-deep: #0b3fb3;
+  --color-blue-tint: #e9f0ff;
+
+  --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
+
+  --shadow-card: 0 2px 14px rgb(10 20 50 / 0.07);
+  --shadow-lift: 0 16px 36px -12px rgb(20 99 255 / 0.3);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 4.5rem;
+}
+
+body {
+  margin: 0;
+  background: #fff;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-blue);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  animation: marquee 36s linear infinite;
+}
+
+/* The CSS laptop in the hero. All sizes follow one width so proportions hold on every screen. */
+.laptop-stage {
+  --w: min(62vw, 300px);
+  --d: calc(var(--w) * 0.66);
+  perspective: 1400px;
+  padding-top: calc(var(--d) * 0.74);
+}
+
+@media (min-width: 1024px) {
+  .laptop-stage {
+    --w: 380px;
+  }
+}
+
+.laptop-scene {
+  width: var(--w);
+  height: var(--d);
+  transform-style: preserve-3d;
+}
+
+.laptop-keys {
+  background-image:
+    repeating-linear-gradient(90deg, #30343c 0 6.2%, transparent 6.2% 7.14%),
+    repeating-linear-gradient(0deg, #30343c 0 17%, transparent 17% 20%);
+  background-blend-mode: multiply;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+input[type="range"] {
+  accent-color: var(--color-blue);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .marquee-track {
+    animation: none;
+  }
+}
