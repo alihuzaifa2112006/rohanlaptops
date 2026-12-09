@@ -26,14 +26,14 @@ const messages = [
 
 export function Announcement() {
   return (
-    <div className="overflow-hidden bg-ink py-2 text-xs font-medium text-white sm:text-sm" aria-label="Store announcements">
+    <div className="bg-gold-gradient overflow-hidden py-2 text-xs font-medium tracking-wide text-night sm:text-sm" aria-label="Store announcements">
       <div className="marquee-track flex w-max">
         {[0, 1].map((copy) => (
           <ul key={copy} aria-hidden={copy === 1} className="flex shrink-0">
             {[...messages, ...messages].map((m, i) => (
               <li key={i} className="flex items-center whitespace-nowrap">
                 <span className="px-5">{m}</span>
-                <span aria-hidden className="size-1 rounded-full bg-blue" />
+                <span aria-hidden className="size-1.5 rotate-45 bg-night/60" />
               </li>
             ))}
           </ul>
@@ -45,8 +45,8 @@ export function Announcement() {
 
 export function Logo({ className = 'h-8' }: { className?: string }) {
   return (
-    <span className="inline-block rounded-lg bg-black px-2.5 py-1.5">
-      <img src="brand/logo-wordmark.jpg" alt="Rohaan Laptops" className={`${className} w-auto`} />
+    <span className="inline-block px-0.5 py-1">
+      <img src="brand/logo-wordmark.jpg" alt="Rohaan Laptops" className={`${className} w-auto mix-blend-screen`} />
     </span>
   )
 }
@@ -61,7 +61,7 @@ function CountBadge({ count }: { count: number }) {
           animate={{ scale: 1 }}
           exit={{ scale: 0 }}
           transition={{ type: 'spring', stiffness: 500, damping: 18 }}
-          className="absolute -top-1 -right-1 grid size-5 place-items-center rounded-full bg-blue text-[0.68rem] font-bold text-white"
+          className="absolute -top-1 -right-1 grid size-5 place-items-center rounded-full bg-gold text-[0.68rem] font-semibold text-night"
         >
           {count}
         </motion.span>
@@ -75,14 +75,14 @@ function CategoryLinks({ onPick }: { onPick: (partial: Partial<Filters>) => void
     <>
       <p className="px-4 pt-3 pb-1 text-xs font-semibold tracking-wide text-slate uppercase">By use</p>
       {(Object.keys(useLabels) as Use[]).map((u) => (
-        <button key={u} type="button" onClick={() => onPick({ use: u })} className="block min-h-11 w-full px-4 text-left text-sm font-medium text-ink hover:bg-blue-tint">
+        <button key={u} type="button" onClick={() => onPick({ use: u })} className="block min-h-11 w-full px-4 text-left text-sm font-medium text-cream hover:bg-gold-tint">
           {useLabels[u]}
         </button>
       ))}
       <p className="border-t border-line px-4 pt-3 pb-1 text-xs font-semibold tracking-wide text-slate uppercase">By brand</p>
       <div className="grid grid-cols-2">
         {brands.map((b) => (
-          <button key={b} type="button" onClick={() => onPick({ brand: b })} className="min-h-11 px-4 text-left text-sm font-medium text-ink hover:bg-blue-tint">
+          <button key={b} type="button" onClick={() => onPick({ brand: b })} className="min-h-11 px-4 text-left text-sm font-medium text-cream hover:bg-gold-tint">
             {b}
           </button>
         ))}
@@ -128,7 +128,7 @@ export function Header({ query, cartCount, wishCount, onSearch, onSubmitSearch, 
 
   return (
     <>
-      <header id="top" className="sticky top-0 z-40 bg-white shadow-sm lg:static lg:shadow-none">
+      <header id="top" className="sticky top-0 z-40 border-b border-line bg-night/90 backdrop-blur-md lg:static">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 lg:h-24 lg:px-6">
           <button
             type="button"
@@ -155,9 +155,9 @@ export function Header({ query, cartCount, wishCount, onSearch, onSubmitSearch, 
               value={query}
               onChange={(e) => onSearch(e.target.value)}
               placeholder="Search the store"
-              className="h-12 w-full rounded-full border border-line bg-white pr-14 pl-6 text-sm shadow-card focus:border-blue focus:outline-none"
+              className="h-12 w-full rounded-full border border-line bg-panel pr-14 pl-6 text-sm text-cream placeholder:text-slate/70 shadow-card focus:border-gold focus:outline-none"
             />
-            <button type="submit" aria-label="Search" className="absolute top-0 right-1 grid size-12 place-items-center text-ink hover:text-blue">
+            <button type="submit" aria-label="Search" className="absolute top-0 right-1 grid size-12 place-items-center text-cream hover:text-gold">
               <Search size={20} aria-hidden />
             </button>
           </form>
@@ -167,7 +167,7 @@ export function Header({ query, cartCount, wishCount, onSearch, onSubmitSearch, 
               type="button"
               onClick={() => onShop({ saved: true })}
               aria-label={`Wishlist, ${wishCount} saved`}
-              className="relative hidden flex-col items-center gap-0.5 text-xs font-medium hover:text-blue lg:flex"
+              className="relative hidden flex-col items-center gap-0.5 text-xs font-medium hover:text-gold lg:flex"
             >
               <span className="relative"><Heart size={24} aria-hidden /><CountBadge count={wishCount} /></span>
               Wishlist
@@ -176,7 +176,7 @@ export function Header({ query, cartCount, wishCount, onSearch, onSubmitSearch, 
               type="button"
               onClick={onCart}
               aria-label={`Cart, ${cartCount} ${cartCount === 1 ? 'item' : 'items'}`}
-              className="relative grid size-11 place-items-center hover:text-blue lg:flex lg:size-auto lg:flex-col lg:gap-0.5 lg:text-xs lg:font-medium"
+              className="relative grid size-11 place-items-center hover:text-gold lg:flex lg:size-auto lg:flex-col lg:gap-0.5 lg:text-xs lg:font-medium"
             >
               <span className="relative"><ShoppingCart size={24} aria-hidden /><CountBadge count={cartCount} /></span>
               <span className="hidden lg:block">Cart</span>
@@ -185,26 +185,26 @@ export function Header({ query, cartCount, wishCount, onSearch, onSubmitSearch, 
         </div>
       </header>
 
-      <div className="bg-ink text-white">
+      <div className="border-b border-line bg-deep text-cream">
         <div className="mx-auto flex h-10 max-w-7xl items-center justify-between px-4 text-sm font-semibold lg:px-6">
-          <a href={`tel:${shop.phoneTel}`} className="inline-flex min-h-10 items-center gap-2 hover:text-blue-tint">
+          <a href={`tel:${shop.phoneTel}`} className="inline-flex min-h-10 items-center gap-2 hover:text-gold">
             <Phone size={15} aria-hidden /> {shop.phoneDisplay}
           </a>
-          <a href={shop.youtubeUrl} target="_blank" rel="noreferrer" className="inline-flex min-h-10 items-center gap-2 hover:text-blue-tint">
-            <span className="grid size-6 place-items-center rounded-full bg-blue"><Play size={11} aria-hidden className="fill-current" /></span>
+          <a href={shop.youtubeUrl} target="_blank" rel="noreferrer" className="inline-flex min-h-10 items-center gap-2 hover:text-gold">
+            <span className="grid size-6 place-items-center rounded-full bg-gold text-night"><Play size={11} aria-hidden className="fill-current" /></span>
             YouTube
           </a>
         </div>
       </div>
 
-      <nav aria-label="Main" className="sticky top-0 z-40 hidden bg-blue text-white lg:block">
+      <nav aria-label="Main" className="sticky top-0 z-40 hidden border-b border-line bg-night/90 text-cream backdrop-blur-md lg:block">
         <div className="mx-auto flex h-14 max-w-7xl items-center gap-6 px-6">
           <div className="relative">
             <button
               type="button"
               aria-expanded={catOpen}
               onClick={() => setCatOpen((v) => !v)}
-              className="flex h-14 items-center gap-2 border-r border-white/40 pr-6 text-sm font-bold tracking-wide"
+              className="flex h-14 items-center gap-2 border-r border-line pr-6 text-sm font-semibold tracking-[0.18em] text-gold"
             >
               <LayoutGrid size={18} aria-hidden /> CATEGORIES
               <ChevronDown size={16} aria-hidden className={`transition-transform ${catOpen ? 'rotate-180' : ''}`} />
@@ -216,7 +216,7 @@ export function Header({ query, cartCount, wishCount, onSearch, onSubmitSearch, 
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -8 }}
                   transition={{ duration: 0.18 }}
-                  className="absolute top-full left-0 z-50 w-72 rounded-b-xl bg-white pb-2 shadow-xl"
+                  className="absolute top-full left-0 z-50 w-72 rounded-b-xl border border-line bg-panel pb-2 shadow-2xl"
                 >
                   <CategoryLinks onPick={pick} />
                 </motion.div>
@@ -224,10 +224,10 @@ export function Header({ query, cartCount, wishCount, onSearch, onSubmitSearch, 
             </AnimatePresence>
           </div>
           {pageLinks.map((l) => (
-            <a key={l.href} href={l.href} className="text-sm font-semibold underline-offset-8 hover:underline">{l.label}</a>
+            <a key={l.href} href={l.href} className="text-sm font-medium text-cream/85 underline-offset-8 transition-colors hover:text-gold">{l.label}</a>
           ))}
         </div>
-        <motion.div aria-hidden style={{ scaleX }} className="h-0.5 origin-left bg-ink" />
+        <motion.div aria-hidden style={{ scaleX }} className="h-0.5 origin-left bg-gold" />
       </nav>
 
       <AnimatePresence>
@@ -240,10 +240,10 @@ export function Header({ query, cartCount, wishCount, onSearch, onSubmitSearch, 
               animate={{ x: 0 }}
               exit={{ x: '-100%' }}
               transition={{ type: 'spring', stiffness: 340, damping: 36 }}
-              className="absolute inset-y-0 left-0 w-[84vw] max-w-sm overflow-y-auto bg-white pb-8"
+              className="absolute inset-y-0 left-0 w-[84vw] max-w-sm overflow-y-auto bg-panel pb-8"
             >
-              <div className="flex h-16 items-center justify-between bg-blue px-4 text-white">
-                <span className="font-bold">Menu</span>
+              <div className="flex h-16 items-center justify-between bg-gold-gradient px-4 text-night">
+                <span className="font-semibold">Menu</span>
                 <button type="button" autoFocus aria-label="Close menu" onClick={() => setMenuOpen(false)} className="grid size-11 place-items-center">
                   <X size={22} aria-hidden />
                 </button>
@@ -263,9 +263,9 @@ export function Header({ query, cartCount, wishCount, onSearch, onSubmitSearch, 
 }
 
 export function MobileNav({ cartCount, onShop, onCart }: { cartCount: number; onShop: GoShop; onCart: () => void }) {
-  const item = 'flex min-h-14 flex-col items-center justify-center gap-0.5 text-[0.7rem] font-semibold text-white'
+  const item = 'flex min-h-14 flex-col items-center justify-center gap-0.5 text-[0.7rem] font-medium text-cream/80'
   return (
-    <nav aria-label="Quick actions" className="fixed inset-x-0 bottom-0 z-30 bg-ink pb-[env(safe-area-inset-bottom)] lg:hidden">
+    <nav aria-label="Quick actions" className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-night/95 backdrop-blur-md pb-[env(safe-area-inset-bottom)] lg:hidden">
       <div className="grid grid-cols-5">
         <a href="#top" className={item}><Home size={20} aria-hidden /> Home</a>
         <button type="button" className={item} onClick={() => onShop({}, true)}><Search size={20} aria-hidden /> Search</button>
@@ -295,7 +295,7 @@ export function Toast({ toast, onDone }: { toast: { id: number; text: string } |
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 16 }}
-            className="rounded-full bg-ink px-5 py-2.5 text-center text-sm font-medium text-white shadow-lg"
+            className="rounded-full border border-gold/40 bg-panel px-5 py-2.5 text-center text-sm font-medium text-cream shadow-lg"
           >
             {toast.text}
           </motion.p>
@@ -306,22 +306,24 @@ export function Toast({ toast, onDone }: { toast: { id: number; text: string } |
 }
 
 export function Footer({ onShop }: { onShop: GoShop }) {
-  const link = 'block py-1.5 text-sm text-white/80 hover:text-white text-left'
+  const link = 'block py-1.5 text-sm text-cream/70 transition-colors hover:text-gold text-left'
   return (
-    <footer className="bg-ink pb-16 text-white lg:pb-0">
-      <div className="mx-auto grid max-w-7xl gap-8 px-4 py-12 sm:grid-cols-2 lg:grid-cols-4 lg:px-6">
+    <footer className="relative border-t border-line bg-deep pb-16 text-cream lg:pb-0">
+      <div aria-hidden className="pattern-girih pointer-events-none absolute inset-0 opacity-[0.04]" />
+      <div className="relative mx-auto grid max-w-7xl gap-8 px-4 py-14 sm:grid-cols-2 lg:grid-cols-4 lg:px-6">
         <div>
           <img src="brand/logo-mark.jpg" alt="Rohaan Laptops logo" loading="lazy" className="w-40 mix-blend-screen" />
-          <p className="mt-3 text-sm leading-relaxed text-white/80">{shop.addressLine1}, {shop.addressLine2}</p>
+          <p className="mt-3 text-sm leading-relaxed text-cream/70">{shop.addressLine1}, {shop.addressLine2}</p>
+          <p lang="ur" className="urdu mt-2 text-left text-lg text-gold-light/80">اعتماد کا دوسرا نام</p>
         </div>
         <div>
-          <h3 className="font-bold">Pages</h3>
+          <h3 className="text-lg font-semibold text-gold">Pages</h3>
           <div className="mt-2">
             {pageLinks.slice(1).map((l) => <a key={l.href} href={l.href} className={link}>{l.label}</a>)}
           </div>
         </div>
         <div>
-          <h3 className="font-bold">Categories</h3>
+          <h3 className="text-lg font-semibold text-gold">Categories</h3>
           <div className="mt-2">
             {(Object.keys(useLabels) as Use[]).map((u) => (
               <button key={u} type="button" className={link} onClick={() => onShop({ use: u })}>{useLabels[u]}</button>
@@ -329,14 +331,14 @@ export function Footer({ onShop }: { onShop: GoShop }) {
           </div>
         </div>
         <div>
-          <h3 className="font-bold">Brands</h3>
+          <h3 className="text-lg font-semibold text-gold">Brands</h3>
           <div className="mt-2 grid grid-cols-2">
             {brands.map((b) => <button key={b} type="button" className={link} onClick={() => onShop({ brand: b })}>{b}</button>)}
           </div>
         </div>
       </div>
-      <div className="border-t border-white/15">
-        <p className="mx-auto max-w-7xl px-4 py-4 text-xs leading-relaxed text-white/70 lg:px-6">
+      <div className="relative border-t border-line">
+        <p className="mx-auto max-w-7xl px-4 py-4 text-xs leading-relaxed text-cream/55 lg:px-6">
           Concept demo. Stock, prices and installment figures are sample data. The name, logo, address and videos come from the Rohaan Laptops YouTube channel.
         </p>
       </div>

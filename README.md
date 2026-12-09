@@ -1,6 +1,6 @@
 # Rohaan Laptops
 
-Animated, mobile-first concept store for Rohaan Laptops, Saddar, Karachi, in English with a white, black and blue theme.
+Animated, mobile-first concept store for Rohaan Laptops, Saddar, Karachi, in English with a premium midnight-emerald and gold theme, Urdu accents and Islamic geometric patterns.
 
 **This is a pitch demo.** Laptop models, prices, stock status and installment figures in `src/data.ts` are sample data. The shop name, logo, address and videos come from the [Rohaan Laptops YouTube channel](https://www.youtube.com/@rohanlaptops).
 

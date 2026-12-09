@@ -49,10 +49,10 @@ export function CartDrawer({ cart, setCart, onClose }: {
         animate={{ x: 0 }}
         exit={{ x: '100%' }}
         transition={{ type: 'spring', stiffness: 340, damping: 36 }}
-        className="absolute inset-y-0 right-0 flex w-[92vw] max-w-md flex-col bg-white"
+        className="absolute inset-y-0 right-0 flex w-[92vw] max-w-md flex-col bg-panel"
       >
-        <div className="flex h-16 shrink-0 items-center justify-between bg-ink px-4 text-white">
-          <h2 className="font-bold">Your Cart ({items.length})</h2>
+        <div className="flex h-16 shrink-0 items-center justify-between border-b border-line bg-night px-4 text-cream">
+          <h2 className="font-semibold">Your Cart ({items.length})</h2>
           <button ref={closeBtn} type="button" aria-label="Close cart" onClick={onClose} className="grid size-11 place-items-center">
             <X size={22} aria-hidden />
           </button>
@@ -61,9 +61,9 @@ export function CartDrawer({ cart, setCart, onClose }: {
         {items.length === 0 ? (
           <div className="flex flex-1 flex-col items-center justify-center p-8 text-center">
             <ShoppingCart size={44} aria-hidden className="text-slate" />
-            <p className="mt-3 text-lg font-bold">Your cart is empty</p>
+            <p className="mt-3 text-lg font-semibold">Your cart is empty</p>
             <p className="mt-1 text-sm text-slate">Add a laptop to send your order to the shop on WhatsApp.</p>
-            <a href="#new-arrivals" onClick={onClose} className="mt-4 inline-flex min-h-11 items-center rounded-md bg-blue px-6 font-bold text-white">See new arrivals</a>
+            <a href="#new-arrivals" onClick={onClose} className="mt-4 inline-flex min-h-11 items-center rounded-lg bg-gold-gradient px-6 font-semibold text-night">See new arrivals</a>
           </div>
         ) : (
           <>
@@ -74,13 +74,13 @@ export function CartDrawer({ cart, setCart, onClose }: {
                     <span className="w-20 shrink-0"><LaptopArt laptop={l} /></span>
                     <span className="min-w-0 flex-1">
                       <span className="block text-sm leading-snug font-semibold">{l.brand} {l.model}</span>
-                      <span className="block text-sm font-bold text-blue">{formatPrice(l.price)}</span>
+                      <span className="block text-sm font-semibold text-gold">{formatPrice(l.price)}</span>
                     </span>
                     <button
                       type="button"
                       aria-label={`Remove ${l.model}`}
                       onClick={() => setCart((c) => c.filter((id) => id !== l.id))}
-                      className="grid size-11 shrink-0 place-items-center text-slate hover:text-ink"
+                      className="grid size-11 shrink-0 place-items-center text-slate hover:text-cream"
                     >
                       <Trash2 size={18} aria-hidden />
                     </button>
@@ -89,12 +89,12 @@ export function CartDrawer({ cart, setCart, onClose }: {
               </AnimatePresence>
             </ul>
             <div className="shrink-0 border-t border-line p-4 pb-[calc(1rem+env(safe-area-inset-bottom))]">
-              <p className="flex justify-between text-lg font-bold">
+              <p className="flex justify-between text-lg font-semibold">
                 <span>Total</span>
                 <span data-cart-total>{formatPrice(total)}</span>
               </p>
               <p className="mt-0.5 text-xs text-slate">Sample prices. The shop confirms stock and the final price.</p>
-              <a href={whatsappLink(message)} target="_blank" rel="noreferrer" className="mt-3 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-md bg-blue font-bold text-white hover:bg-blue-deep">
+              <a href={whatsappLink(message)} target="_blank" rel="noreferrer" className="mt-3 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-gold-gradient font-semibold text-night hover:bg-gold-deep">
                 <MessageCircle size={18} aria-hidden /> Order on WhatsApp
               </a>
             </div>

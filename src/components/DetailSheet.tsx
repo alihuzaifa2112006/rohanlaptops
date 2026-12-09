@@ -66,12 +66,12 @@ export function DetailSheet({ laptop, inCart, onAdd, onClose, onPlan }: {
         dragConstraints={{ top: 0, bottom: 0 }}
         dragElastic={{ top: 0, bottom: 0.6 }}
         onDragEnd={(_, info) => { if (info.offset.y > 110) onClose() }}
-        className="relative flex max-h-[90svh] w-full max-w-3xl flex-col rounded-t-3xl bg-white sm:rounded-3xl"
+        className="relative flex max-h-[90svh] w-full max-w-3xl flex-col rounded-t-3xl bg-panel sm:rounded-3xl"
       >
         <div aria-hidden onPointerDown={(e) => drag.start(e)} className="flex h-7 shrink-0 cursor-grab touch-none items-center justify-center sm:hidden">
           <span className="h-1 w-12 rounded-full bg-line" />
         </div>
-        <button ref={closeBtn} type="button" aria-label="Close" onClick={onClose} className="absolute top-3 right-3 z-10 grid size-11 place-items-center rounded-full bg-mist hover:bg-blue-tint">
+        <button ref={closeBtn} type="button" aria-label="Close" onClick={onClose} className="absolute top-3 right-3 z-10 grid size-11 place-items-center rounded-full bg-deep hover:bg-gold-tint">
           <X size={20} aria-hidden />
         </button>
 
@@ -82,11 +82,11 @@ export function DetailSheet({ laptop, inCart, onAdd, onClose, onPlan }: {
               <p className="mt-1 text-center text-[0.68rem] leading-tight text-slate sm:text-xs">Illustration. Real photos will come from the shop.</p>
             </div>
             <div className="min-w-0">
-              <p className="text-sm font-semibold text-blue">{laptop.brand}</p>
-              <h3 className="pr-10 text-xl leading-tight font-bold sm:text-3xl">{laptop.model}</h3>
+              <p className="text-sm font-semibold text-gold">{laptop.brand}</p>
+              <h3 className="pr-10 text-xl leading-tight font-semibold sm:text-3xl">{laptop.model}</h3>
               <p className="mt-1 flex flex-wrap items-baseline gap-x-2 sm:mt-2">
                 {laptop.oldPrice && <s className="text-sm text-slate">{formatPrice(laptop.oldPrice)}</s>}
-                <span className="text-xl font-bold text-blue sm:text-3xl">{formatPrice(laptop.price)}</span>
+                <span className="text-xl font-semibold text-gold sm:text-3xl">{formatPrice(laptop.price)}</span>
               </p>
               <p className="text-xs text-slate sm:text-sm">Sample price. About {formatPrice(monthlyInstalment(laptop.price, 30, 12))} a month on installments.</p>
             </div>
@@ -94,8 +94,8 @@ export function DetailSheet({ laptop, inCart, onAdd, onClose, onPlan }: {
 
           <dl className="mt-4 grid grid-cols-2 gap-2">
             {specs.map(({ icon: Icon, label, value }) => (
-              <div key={label} className="flex items-center gap-2.5 rounded-lg bg-mist p-3">
-                <Icon size={18} aria-hidden className="shrink-0 text-blue" />
+              <div key={label} className="flex items-center gap-2.5 rounded-lg bg-deep p-3">
+                <Icon size={18} aria-hidden className="shrink-0 text-gold" />
                 <div>
                   <dt className="text-xs text-slate">{label}</dt>
                   <dd className="text-sm font-semibold">{value}</dd>
@@ -110,18 +110,18 @@ export function DetailSheet({ laptop, inCart, onAdd, onClose, onPlan }: {
             <button
               type="button"
               onClick={() => onAdd(laptop)}
-              className={`col-span-2 inline-flex min-h-12 items-center justify-center gap-2 rounded-md font-bold ${inCart ? 'bg-blue-tint text-blue-deep' : 'bg-blue text-white hover:bg-blue-deep'}`}
+              className={`col-span-2 inline-flex min-h-12 items-center justify-center gap-2 rounded-lg font-semibold ${inCart ? 'bg-gold-tint text-gold-light' : 'bg-gold-gradient text-night hover:opacity-90'}`}
             >
               {inCart ? <><Check size={18} aria-hidden /> In cart</> : <><ShoppingCart size={18} aria-hidden /> Add to cart</>}
             </button>
           )}
-          <a href={whatsappLink(message)} target="_blank" rel="noreferrer" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-md bg-ink px-2 text-sm font-bold text-white sm:text-base">
+          <a href={whatsappLink(message)} target="_blank" rel="noreferrer" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border border-gold/40 bg-panel px-2 text-sm font-semibold text-gold-light hover:bg-gold/10 sm:text-base">
             <MessageCircle size={18} aria-hidden /> WhatsApp
           </a>
-          <a href={`tel:${shop.phoneTel}`} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-md bg-ink px-2 text-sm font-bold text-white sm:text-base">
+          <a href={`tel:${shop.phoneTel}`} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border border-gold/40 bg-panel px-2 text-sm font-semibold text-gold-light hover:bg-gold/10 sm:text-base">
             <Phone size={18} aria-hidden /> Call
           </a>
-          <button type="button" onClick={() => onPlan(laptop)} className="col-span-2 inline-flex min-h-11 items-center justify-center gap-2 rounded-md border border-line text-sm font-semibold hover:border-blue">
+          <button type="button" onClick={() => onPlan(laptop)} className="col-span-2 inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-line text-sm font-semibold hover:border-gold">
             <Calculator size={17} aria-hidden /> Plan installments
           </button>
         </div>

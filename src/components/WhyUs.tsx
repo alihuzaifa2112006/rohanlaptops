@@ -35,10 +35,11 @@ export function WhyUs() {
 
   return (
     <>
-      <section className="bg-ink py-10 lg:py-14">
+      <section className="relative bg-deep py-14 lg:py-20">
+        <div aria-hidden className="pattern-girih pointer-events-none absolute inset-0 opacity-[0.05]" />
         <div className="mx-auto max-w-7xl px-4 lg:px-6">
-          <SectionTitle light>Why Shop With Us</SectionTitle>
-          <div className="mt-6 grid grid-cols-2 gap-3 lg:mt-8 lg:grid-cols-4 lg:gap-5">
+          <SectionTitle urdu="ہم پر بھروسہ کیوں کریں">Why Shop With Us</SectionTitle>
+          <div className="mt-8 grid grid-cols-2 gap-3 lg:mt-10 lg:grid-cols-4 lg:gap-5">
             {reasons.map(({ icon: Icon, title, text }, i) => (
               <motion.div
                 key={title}
@@ -47,45 +48,45 @@ export function WhyUs() {
                 viewport={{ once: true, margin: '-30px' }}
                 transition={{ delay: (i % 4) * 0.08 }}
                 whileHover={{ y: -5 }}
-                className="rounded-lg border border-white/25 bg-charcoal p-4 text-center text-white lg:p-6"
+                className="rounded-2xl border border-line bg-gradient-to-b from-panel to-night p-4 text-center text-cream transition-colors hover:border-gold/50 lg:p-7"
               >
-                <span className="mx-auto grid size-12 place-items-center rounded-full bg-blue">
+                <span className="mx-auto grid size-14 place-items-center rounded-full border border-gold/50 bg-gold-tint text-gold">
                   <Icon size={22} aria-hidden />
                 </span>
-                <h3 className="mt-3 text-sm font-bold uppercase sm:text-base">{title}</h3>
-                <p className="mt-1.5 text-xs leading-relaxed text-white/85 sm:text-sm">{text}</p>
+                <h3 className="mt-4 text-lg font-semibold sm:text-xl">{title}</h3>
+                <p className="mt-1.5 text-xs leading-relaxed font-light text-cream/70 sm:text-sm">{text}</p>
               </motion.div>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="bg-white py-10 lg:py-14">
+      <section className="bg-night py-14 lg:py-20">
         <div className="mx-auto max-w-4xl px-4 text-center lg:px-6">
-          <h2 className="text-2xl leading-tight font-extrabold sm:text-3xl lg:text-4xl">Your laptop shop in Saddar, Karachi</h2>
+          <h2 className="text-3xl leading-tight font-semibold sm:text-4xl lg:text-5xl">Your laptop shop in <span className="text-gold-gradient italic">Saddar, Karachi</span></h2>
           <p className="mt-3 text-sm leading-relaxed text-slate sm:text-base">
-            Rohaan Laptops is at <strong className="text-ink">Regal Trade Square</strong>, with <strong className="text-ink">100+ models</strong> from 4th to 12th Generation. Whether you are a student, a freelancer, a gamer or a business owner, you can find a laptop for your work and budget.
+            Rohaan Laptops is at <strong className="text-cream">Regal Trade Square</strong>, with <strong className="text-cream">100+ models</strong> from 4th to 12th Generation. Whether you are a student, a freelancer, a gamer or a business owner, you can find a laptop for your work and budget.
           </p>
         </div>
         <dl className="mx-auto mt-6 grid max-w-5xl grid-cols-2 gap-3 px-4 lg:grid-cols-4 lg:px-6">
           {stats.map((s) => (
-            <div key={s.label} className="rounded-xl bg-blue-tint p-4 text-center">
-              <dd className="text-2xl font-extrabold text-blue-deep sm:text-3xl">{s.node}</dd>
+            <div key={s.label} className="rounded-2xl border border-line bg-panel p-5 text-center">
+              <dd className="text-gold-gradient font-[family-name:var(--font-display)] text-3xl font-semibold sm:text-4xl">{s.node}</dd>
               <dt className="mt-0.5 text-xs font-medium text-slate sm:text-sm">{s.label}</dt>
             </div>
           ))}
         </dl>
       </section>
 
-      <section className="bg-ink py-10 text-center text-white">
+      <section className="bg-gold-gradient py-12 text-center text-night">
         <div className="mx-auto max-w-2xl px-4">
-          <h2 className="text-xl font-extrabold text-white uppercase sm:text-2xl">Get Today's Stock List</h2>
-          <p className="mt-1.5 text-sm text-white/85">Ask the shop on WhatsApp for current stock and prices.</p>
+          <h2 className="text-2xl font-semibold sm:text-3xl">Get Today's Stock List</h2>
+          <p className="mt-1.5 text-sm text-night/75">Ask the shop on WhatsApp for current stock and prices.</p>
           <a
             href={whatsappLink("Hello, please send me today's laptop stock list and prices.")}
             target="_blank"
             rel="noreferrer"
-            className="mt-4 inline-flex min-h-12 items-center gap-2 rounded-md bg-blue px-7 font-bold text-white transition-colors hover:bg-blue-deep"
+            className="mt-4 inline-flex min-h-12 items-center gap-2 rounded-full bg-night px-7 font-semibold text-gold-light transition-colors hover:bg-emerald"
           >
             <MessageCircle size={18} aria-hidden /> Message on WhatsApp
           </a>

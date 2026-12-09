@@ -37,7 +37,7 @@ async function run(label, viewport, isMobile) {
   check(`${label}: hero heading visible`, await page.getByRole('heading', { level: 1 }).first().isVisible())
 
   const urdu = await page.evaluate(() => /[؀-ۿ]/.test(document.body.innerText))
-  check(`${label}: no Urdu script on the page`, !urdu)
+  check(`${label}: Urdu accents render`, urdu)
 
   // Slider moves on its own, then by dot
   const firstTitle = await page.getByRole('heading', { level: 1 }).first().innerText()

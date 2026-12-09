@@ -1,43 +1,104 @@
 @import "tailwindcss";
+@import "@fontsource/poppins/300.css";
 @import "@fontsource/poppins/400.css";
 @import "@fontsource/poppins/500.css";
 @import "@fontsource/poppins/600.css";
 @import "@fontsource/poppins/700.css";
-@import "@fontsource/poppins/800.css";
+@import "@fontsource/playfair-display/500.css";
+@import "@fontsource/playfair-display/600.css";
+@import "@fontsource/playfair-display/700.css";
+@import "@fontsource/playfair-display/700-italic.css";
+@import "@fontsource/noto-nastaliq-urdu/500.css";
+@import "@fontsource/noto-nastaliq-urdu/700.css";
 
+/* Rohaan Laptops: midnight emerald and antique gold. */
 @theme {
-  --color-ink: #0a0a0a;
-  --color-charcoal: #1b1d22;
-  --color-slate: #565b66;
-  --color-line: #e3e6ec;
-  --color-mist: #f5f7fb;
-  --color-blue: #1463ff;
-  --color-blue-deep: #0b3fb3;
-  --color-blue-tint: #e9f0ff;
+  --color-night: #050d09;
+  --color-deep: #081610;
+  --color-panel: #0d2018;
+  --color-charcoal: #12291f;
+  --color-emerald: #0f3d2a;
+  --color-cream: #f4ecd8;
+  --color-slate: #a6b2a8;
+  --color-line: rgb(212 175 92 / 0.18);
+  --color-gold: #d4af5c;
+  --color-gold-deep: #b48a36;
+  --color-gold-light: #f1d99a;
+  --color-gold-tint: rgb(212 175 92 / 0.12);
 
   --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-urdu: "Noto Nastaliq Urdu", serif;
 
-  --shadow-card: 0 2px 14px rgb(10 20 50 / 0.07);
-  --shadow-lift: 0 16px 36px -12px rgb(20 99 255 / 0.3);
+  --shadow-card: 0 1px 0 rgb(241 217 154 / 0.06) inset, 0 14px 30px -18px rgb(0 0 0 / 0.8);
+  --shadow-lift: 0 0 0 1px rgb(212 175 92 / 0.45), 0 22px 44px -18px rgb(212 175 92 / 0.35);
 }
 
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 4.5rem;
+  background: var(--color-night);
+  color-scheme: dark;
 }
 
 body {
   margin: 0;
-  background: #fff;
-  color: var(--color-ink);
+  background: var(--color-night);
+  color: var(--color-cream);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
 }
 
+h1, h2, h3 {
+  font-family: var(--font-display);
+  letter-spacing: 0.01em;
+}
+
 :focus-visible {
-  outline: 2px solid var(--color-blue);
+  outline: 2px solid var(--color-gold);
   outline-offset: 2px;
   border-radius: 4px;
+}
+
+::selection {
+  background: var(--color-gold);
+  color: var(--color-night);
+}
+
+.urdu {
+  font-family: var(--font-urdu);
+  direction: rtl;
+  line-height: 2.1;
+}
+
+.text-gold-gradient {
+  background: linear-gradient(100deg, #b48a36 0%, #f1d99a 45%, #d4af5c 60%, #b48a36 100%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shine 6s linear infinite;
+}
+
+.bg-gold-gradient {
+  background: linear-gradient(135deg, #f1d99a 0%, #d4af5c 45%, #b48a36 100%);
+}
+
+@keyframes shine {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+/* Eight-point star girih pattern, drawn in gold at low opacity. */
+.pattern-girih {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23d4af5c' stroke-width='1'%3E%3Cpath d='M40 10 L48 32 L70 40 L48 48 L40 70 L32 48 L10 40 L32 32 Z'/%3E%3Cpath d='M19 19 L40 28 L61 19 L52 40 L61 61 L40 52 L19 61 L28 40 Z'/%3E%3Ccircle cx='40' cy='40' r='5'/%3E%3Cpath d='M0 0 L10 10 M80 0 L70 10 M0 80 L10 70 M80 80 L70 70'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 80px 80px;
+}
+
+/* Mughal arch, used to frame the hero laptop. */
+.mihrab {
+  border-radius: 999px 999px 1.25rem 1.25rem;
 }
 
 @keyframes marquee {
@@ -47,7 +108,7 @@ body {
 }
 
 .marquee-track {
-  animation: marquee 36s linear infinite;
+  animation: marquee 40s linear infinite;
 }
 
 /* The CSS laptop in the hero. All sizes follow one width so proportions hold on every screen. */
@@ -60,7 +121,7 @@ body {
 
 @media (min-width: 1024px) {
   .laptop-stage {
-    --w: 380px;
+    --w: 360px;
   }
 }
 
@@ -72,8 +133,8 @@ body {
 
 .laptop-keys {
   background-image:
-    repeating-linear-gradient(90deg, #30343c 0 6.2%, transparent 6.2% 7.14%),
-    repeating-linear-gradient(0deg, #30343c 0 17%, transparent 17% 20%);
+    repeating-linear-gradient(90deg, #2a2a26 0 6.2%, transparent 6.2% 7.14%),
+    repeating-linear-gradient(0deg, #2a2a26 0 17%, transparent 17% 20%);
   background-blend-mode: multiply;
 }
 
@@ -86,7 +147,12 @@ body {
 }
 
 input[type="range"] {
-  accent-color: var(--color-blue);
+  accent-color: var(--color-gold);
+}
+
+select option {
+  background: var(--color-panel);
+  color: var(--color-cream);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -94,7 +160,8 @@ input[type="range"] {
     scroll-behavior: auto;
   }
 
-  .marquee-track {
+  .marquee-track,
+  .text-gold-gradient {
     animation: none;
   }
 }

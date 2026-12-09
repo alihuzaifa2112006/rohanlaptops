@@ -27,12 +27,14 @@ export function Installments({ price, onPriceChange }: { price: number; onPriceC
   const message = `Hello, my laptop budget is ${formatPrice(price)}. Please tell me about installments with ${advance}% advance over ${months} months.`
 
   return (
-    <section id="installments" className="bg-blue text-white">
-      <div className="mx-auto grid max-w-7xl items-center gap-8 px-4 py-12 lg:grid-cols-2 lg:gap-16 lg:px-6 lg:py-16">
+    <section id="installments" className="relative overflow-hidden border-y border-line bg-gradient-to-br from-emerald via-deep to-night text-cream">
+      <div aria-hidden className="pattern-girih pointer-events-none absolute inset-0 opacity-[0.07]" />
+      <div className="relative mx-auto grid max-w-7xl items-center gap-8 px-4 py-14 lg:grid-cols-2 lg:gap-16 lg:px-6 lg:py-16">
         <motion.div initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center lg:text-left">
-          <p className="text-xs font-semibold tracking-widest text-blue-tint uppercase sm:text-sm">Easy Installments</p>
-          <h2 className="mt-2 text-3xl leading-tight font-extrabold sm:text-4xl lg:text-5xl">Buy now. Pay monthly.</h2>
-          <p className="mx-auto mt-3 max-w-lg text-white/90 sm:text-lg lg:mx-0">
+          <p className="text-xs font-medium tracking-[0.25em] text-gold uppercase sm:text-sm">Easy Installments</p>
+          <p lang="ur" className="urdu mt-1 text-xl text-gold-light/90 lg:text-left">آسان اقساط، بے فکر خریداری</p>
+          <h2 className="mt-1 text-4xl leading-tight font-semibold sm:text-5xl lg:text-6xl">Buy now. <span className="text-gold-gradient italic">Pay monthly.</span></h2>
+          <p className="mx-auto mt-3 max-w-lg font-light text-cream/75 sm:text-lg lg:mx-0">
             Buy with cash or on installments. Move the sliders to see your monthly payment.
           </p>
         </motion.div>
@@ -41,7 +43,7 @@ export function Installments({ price, onPriceChange }: { price: number; onPriceC
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-50px' }}
-          className="rounded-2xl bg-white p-5 text-ink shadow-2xl lg:p-8"
+          className="rounded-2xl border border-gold/30 bg-night/80 p-5 text-cream shadow-2xl backdrop-blur lg:p-8"
         >
           <label className="block">
             <span className="flex justify-between text-sm font-semibold sm:text-base">
@@ -68,7 +70,7 @@ export function Installments({ price, onPriceChange }: { price: number; onPriceC
                   type="button"
                   aria-pressed={months === m}
                   onClick={() => setMonths(m)}
-                  className={`min-h-12 rounded-md font-bold transition-colors ${months === m ? 'bg-blue text-white' : 'bg-mist hover:bg-blue-tint'}`}
+                  className={`min-h-12 rounded-lg font-semibold transition-colors ${months === m ? 'bg-gold-gradient text-night' : 'border border-line bg-panel hover:border-gold/60'}`}
                 >
                   {m}
                 </button>
@@ -76,16 +78,16 @@ export function Installments({ price, onPriceChange }: { price: number; onPriceC
             </div>
           </fieldset>
 
-          <div className="mt-4 rounded-xl bg-ink p-4 text-center text-white">
-            <p className="text-sm text-white/75">Your monthly payment</p>
-            <p className="mt-0.5 text-3xl font-extrabold sm:text-4xl" aria-hidden data-monthly>
+          <div className="mt-4 rounded-xl border border-gold/25 bg-gradient-to-br from-emerald to-panel p-4 text-center text-cream">
+            <p className="text-sm text-cream/70">Your monthly payment</p>
+            <p className="text-gold-gradient mt-0.5 font-[family-name:var(--font-display)] text-4xl font-semibold sm:text-5xl" aria-hidden data-monthly>
               <AnimatedRupees value={monthly} />
             </p>
             <p className="sr-only" aria-live="polite">{formatPrice(monthly)} a month</p>
-            <p className="mt-0.5 text-xs text-white/70">Sample calculation. The shop confirms actual terms.</p>
+            <p className="mt-0.5 text-xs text-cream/55">Sample calculation. The shop confirms actual terms.</p>
           </div>
 
-          <a href={whatsappLink(message)} target="_blank" rel="noreferrer" className="mt-3 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-md bg-blue font-bold text-white hover:bg-blue-deep">
+          <a href={whatsappLink(message)} target="_blank" rel="noreferrer" className="mt-3 inline-flex min-h-12 w-full items-center justify-center gap-2 bg-gold-gradient rounded-full font-semibold text-night transition-opacity hover:opacity-90">
             <MessageCircle size={18} aria-hidden /> Send this plan on WhatsApp
           </a>
         </motion.div>
